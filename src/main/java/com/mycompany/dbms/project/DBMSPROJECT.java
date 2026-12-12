@@ -10,7 +10,8 @@ public class DBMSPROJECT {
     public static void main(String[] args) {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("dbms");
         
-FoodSeeder.seed(emf);   //
+       FoodSeeder.seed(emf);  
+       ContainsSeeder.seed(emf);
         EntityManager em = emf.createEntityManager();
 
         try {

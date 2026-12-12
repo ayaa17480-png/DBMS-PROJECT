@@ -7,11 +7,15 @@
 <class>com.mycompany.dbms.project.MealRequestInclude</class>
 <class>com.mycompany.dbms.project.FoodItem</class>
 <class>com.mycompany.dbms.project.FoodItemStorageCondition</class>
+<class>com.mycompany.dbms.project.Donor</class>
+<class>com.mycompany.dbms.project.CharityKitchen</class>
+<class>com.mycompany.dbms.project.Donation</class>
+<class>com.mycompany.dbms.project.DonationItem</class>
     <properties>
       <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/dbmsNetBeans"/>
       <property name="jakarta.persistence.jdbc.user" value="postgres"/>
       <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-      <property name="jakarta.persistence.jdbc.password" value="Habibazz55"/>
+      <property name="jakarta.persistence.jdbc.password" value="password"/>
       <property name="hibernate.cache.provider_class" value="org.hibernate.cache.NoCacheProvider"/>
       <property name="hibernate.hbm2ddl.auto" value="update"/>
     </properties>
