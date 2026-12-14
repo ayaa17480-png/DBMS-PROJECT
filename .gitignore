@@ -1,0 +1,8 @@
+target/ 
+nbactions.xml 
+.nb-gradle/ 
+.vscode/ 
+.idea/ 
+hs_err_pid* 
+replay_pid* 
+*.log
