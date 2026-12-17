@@ -16,6 +16,9 @@
 <class>com.mycompany.dbms.project.Beneficiary</class>
 <class>com.mycompany.dbms.project.BeneficiaryPhone</class>
 <class>com.mycompany.dbms.project.BeneficiaryMedicalCondition</class>
+<class>com.mycompany.dbms.project.Delivery</class>
+<class>com.mycompany.dbms.project.VolunteerPhone</class>
+
 <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/dbmsNetBeans"/>
