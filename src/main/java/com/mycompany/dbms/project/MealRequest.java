@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-// import org.hibernate.annotations.OnDelete;
-// import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "meal_request")
@@ -16,10 +16,10 @@ public class MealRequest {
     @Column(name = "request_id")
     private Integer requestId;
 
-    // @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    // @JoinColumn(name = "beneficiary_id", nullable = false)
-    // @OnDelete(action = OnDeleteAction.CASCADE)
-    // private Beneficiary beneficiary;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "beneficiary_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Beneficiary beneficiary;
 
     @Column(name = "request_date")
     private LocalDate requestDate;
@@ -37,11 +37,11 @@ public class MealRequest {
         this.requestState = requestState;
     }
 
-    // public MealRequest(Beneficiary beneficiary, LocalDate requestDate, String requestState) {
-    //     this.beneficiary = beneficiary;
-    //     this.requestDate = requestDate;
-    //     this.requestState = requestState;
-    // }
+    public MealRequest(Beneficiary beneficiary, LocalDate requestDate, String requestState) {
+        this.beneficiary = beneficiary;
+        this.requestDate = requestDate;
+        this.requestState = requestState;
+    }
 
     public void addMeal(Meal meal, int quantity) {
         MealRequestInclude inc = new MealRequestInclude(this, meal, quantity);
@@ -52,8 +52,8 @@ public class MealRequest {
     public Integer getRequestId() { return requestId; }
     public void setRequestId(Integer requestId) { this.requestId = requestId; }
 
-    // public Beneficiary getBeneficiary() { return beneficiary; }
-    // public void setBeneficiary(Beneficiary beneficiary) { this.beneficiary = beneficiary; }
+    public Beneficiary getBeneficiary() { return beneficiary; }
+    public void setBeneficiary(Beneficiary beneficiary) { this.beneficiary = beneficiary; }
 
     public LocalDate getRequestDate() { return requestDate; }
     public void setRequestDate(LocalDate requestDate) { this.requestDate = requestDate; }

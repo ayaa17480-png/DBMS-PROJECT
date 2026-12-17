@@ -1,11 +1,11 @@
-package main.beneficiary;
+package com.mycompany.dbms.project;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
 public class BeneficiaryApp {
     public static void main(String[] args) {
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("BeneficiaryPU");
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("dbms");
         seed(emf);
         emf.close();
     }
@@ -13,6 +13,12 @@ public class BeneficiaryApp {
     static void seed(EntityManagerFactory emf) {
         EntityManager em = emf.createEntityManager();
         try {
+            Long count = em.createQuery("SELECT COUNT(b) FROM Beneficiary b", Long.class)
+                    .getSingleResult();
+            if (count > 0) {
+                System.out.println("Beneficiary data already exists");
+                return;
+            }
             em.getTransaction().begin();
 
             Beneficiary b1 = new Beneficiary("Individual", "Mona", "Hassan",
@@ -30,8 +36,8 @@ public class BeneficiaryApp {
             em.persist(b1);
             em.persist(b2);
 
-            em.persist(new MealRequest(LocalDate.now(), "Pending", b1));
-            em.persist(new MealRequest(LocalDate.now(), "Approved", b2));
+            em.persist(new MealRequest(b1, LocalDate.now(), "Pending"));
+            em.persist(new MealRequest(b2, LocalDate.now(), "Approved"));
 
             em.getTransaction().commit();
             System.out.println("Seeding done");

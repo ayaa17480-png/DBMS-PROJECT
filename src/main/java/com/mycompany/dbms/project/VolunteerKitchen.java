@@ -1,4 +1,3 @@
-/*
 package com.mycompany.dbms.project;
 
 import jakarta.persistence.*;
@@ -18,7 +17,7 @@ public class VolunteerKitchen {
     @Id
     @ManyToOne
     @JoinColumn(name = "Kitchen_ID", nullable = false)
-    private Kitchen kitchen; 
+    private CharityKitchen kitchen; 
 
     @Column(name = "Join_Date")
     private LocalDate joinDate = LocalDate.now();
@@ -30,7 +29,7 @@ public class VolunteerKitchen {
     private String role;
 
     public VolunteerKitchen(){}
-    public VolunteerKitchen(Volunteer volunteer, Kitchen kitchen, LocalDate joinDate, Integer hoursWorked, String role) {
+    public VolunteerKitchen(Volunteer volunteer, CharityKitchen kitchen, LocalDate joinDate, Integer hoursWorked, String role) {
         this.volunteer = volunteer;
         this.kitchen = kitchen;
         this.joinDate = joinDate;
@@ -41,8 +40,8 @@ public class VolunteerKitchen {
     public Volunteer getVolunteer(){ return volunteer; }
     public void setVolunteer(Volunteer volunteer){ this.volunteer = volunteer; }
 
-    public Kitchen getKitchen(){ return kitchen; }
-    public void setKitchen(Kitchen kitchen){ this.kitchen = kitchen; }
+    public CharityKitchen getKitchen(){ return kitchen; }
+    public void setKitchen(CharityKitchen kitchen){ this.kitchen = kitchen; }
 
     public LocalDate getJoinDate(){ return joinDate; }
     public void setJoinDate(LocalDate joinDate) { this.joinDate = joinDate; }
@@ -53,5 +52,3 @@ public class VolunteerKitchen {
     public String getRole(){ return role; }
     public void setRole(String role){ this.role = role; }
 }
-
-*/

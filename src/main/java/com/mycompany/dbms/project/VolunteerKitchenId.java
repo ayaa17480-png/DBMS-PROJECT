@@ -5,10 +5,10 @@ import java.util.Objects;
 public class VolunteerKitchenId implements Serializable {
     
     private Long volunteer;
-    private Long kitchen;   
+    private Integer kitchen;   
 
     public VolunteerKitchenId(){}
-    public VolunteerKitchenId(Long volunteer, Long kitchen){
+    public VolunteerKitchenId(Long volunteer, Integer kitchen){
         this.volunteer = volunteer;
         this.kitchen = kitchen;
     }
@@ -29,6 +29,6 @@ public class VolunteerKitchenId implements Serializable {
     public Long getVolunteer(){ return volunteer; }
     public void setVolunteer(Long volunteer){ this.volunteer = volunteer; }
 
-    public Long getKitchen(){ return kitchen; }
-    public void setKitchen(Long kitchen){ this.kitchen = kitchen; }
+    public Integer getKitchen(){ return kitchen; }
+    public void setKitchen(Integer kitchen){ this.kitchen = kitchen; }
 }

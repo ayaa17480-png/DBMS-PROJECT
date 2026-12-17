@@ -11,6 +11,12 @@
 <class>com.mycompany.dbms.project.CharityKitchen</class>
 <class>com.mycompany.dbms.project.Donation</class>
 <class>com.mycompany.dbms.project.DonationItem</class>
+<class>com.mycompany.dbms.project.Volunteer</class>
+<class>com.mycompany.dbms.project.VolunteerKitchen</class>
+<class>com.mycompany.dbms.project.Beneficiary</class>
+<class>com.mycompany.dbms.project.BeneficiaryPhone</class>
+<class>com.mycompany.dbms.project.BeneficiaryMedicalCondition</class>
+<exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/dbmsNetBeans"/>
       <property name="jakarta.persistence.jdbc.user" value="postgres"/>

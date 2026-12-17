@@ -24,7 +24,11 @@ public class TestMain {
             em.persist(rice);
             em.persist(soup);
 
-            MealRequest request = new MealRequest(LocalDate.now(), "PENDING");
+            // every request belongs to a beneficiary (run BeneficiaryApp first)
+            Beneficiary beneficiary = em.createQuery(
+                    "SELECT b FROM Beneficiary b ORDER BY b.id", Beneficiary.class)
+                    .getResultList().get(0);
+            MealRequest request = new MealRequest(beneficiary, LocalDate.now(), "PENDING");
             request.addMeal(rice, 3);
             request.addMeal(soup, 2);
             em.persist(request);
