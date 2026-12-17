@@ -2,9 +2,13 @@ package com.mycompany.dbms.project;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name="Delivery")
+@Check(constraints = "quantity > 0 and status in ('Pending','On the way','Delivered','Failed')")
 public class Delivery{
     
     @Id
@@ -21,7 +25,7 @@ public class Delivery{
     @Column(name="city", length=100)
     private String city;
     
-    @Column(name="date" , nullable=false)
+    @Column(name="delivery_date" , nullable=false)
     private LocalDate date;
     
     @Column(name="status" , nullable =false , length=50)
@@ -30,6 +34,18 @@ public class Delivery{
     @Column(name="quantity",nullable=false)
     private Integer quantity;
     
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "distribution_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Distribution distribution;
+
+    public Distribution getDistribution(){
+        return distribution;
+    }
+    public void setDistribution(Distribution distribution){
+        this.distribution = distribution;
+    }
+
     public Delivery() {}
     
     public Delivery (String district , String street ,String city , LocalDate date , String status , Integer quantity ){

@@ -20,6 +20,8 @@ public class Volunteer {
     private LocalDate birthDate;
     @Column(name = "Status", length = 20)
     private String status = "Active";
+    @Column(name = "location", length = 100)
+    private String location;
 
     public Volunteer(){}
     
@@ -48,5 +50,8 @@ public class Volunteer {
 
     public String getStatus(){ return status; }
     public void setStatus(String status){ this.status = status; }
+
+    public String getLocation(){ return location; }
+    public void setLocation(String location){ this.location = location; }
     
 }      
