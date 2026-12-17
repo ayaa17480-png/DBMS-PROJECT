@@ -30,6 +30,8 @@ public class Delivery{
     @Column(name="quantity",nullable=false)
     private Integer quantity;
     
+    public Delivery() {}
+    
     public Delivery (String district , String street ,String city , LocalDate date , String status , Integer quantity ){
         
         this.district = district;
